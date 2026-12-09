@@ -36,3 +36,17 @@ The nearest `LICENSE` file applies.
 | `adapted/` (styles based on a Lemo-Opuscar style) | CC BY-NC 4.0 for docs and pictures, credit Lemo (`adapted/LICENSE`); their code stays MIT |
 
 Lemo-Opuscar itself is not included; its code is MIT and its docs CC BY-NC 4.0 ([LICENSE](https://github.com/lemomo-ai/lemo-opuscar/blob/main/LICENSE)).
+
+## Downloads cache
+
+Each demo's `build.sh` downloads fonts, footage and images before it can render. The cache keeps one `<slug>.tar` per style holding just those downloads, plus the style's CREDITS. Every licence is free (PD, CC0, CC BY, OFL, MIT, Apache, ODbL), and CC BY / ODbL need the attribution that CREDITS gives.
+
+```bash
+sh setup.sh fetch fast                  # the 11 fast styles (cache/FAST), under 1 MB each
+sh setup.sh fetch city-symphony newsreel
+sh setup.sh fetch all                   # about 5 GB, mostly archive footage
+```
+
+The files come from Release tag `cache-v1`, which is **not published yet**. The command checks each tar's sha256, then unpacks it into `$LEMO_DIR` (default `~/lemo-opuscar`).
+
+To build the cache from a checkout where the demos have run: `sh cache/pack.sh <lemo-dir> <out-dir> [slug…]`. `cache/classify.py` decides which ignored files are downloads and which are build outputs.
