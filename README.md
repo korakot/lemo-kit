@@ -26,4 +26,4 @@ Planned: one TTS for every demo (offline), cached fonts and downloads so builds 
 
 ## Licence
 
-Code here is MIT (`LICENSE`). A style folder under `styles/` that adapts a Lemo-Opuscar style carries its own `LICENSE`: CC BY-NC 4.0, credited "based on <style> from Lemo-Opuscar by Lemomo (LemoLab)", saying what changed, as Lemo's docs licence requires. Lemo-Opuscar itself is not included; its code is MIT and its docs are CC BY-NC 4.0 ([LICENSE](https://github.com/lemomo-ai/lemo-opuscar/blob/main/LICENSE)).
+Everything here is MIT (`LICENSE`), our own styles included (code, docs and pictures). The one exception: a style folder under `styles/` that adapts a Lemo-Opuscar style carries its own `LICENSE`: CC BY-NC 4.0, credited "based on <style> from Lemo-Opuscar by Lemomo (LemoLab)", saying what changed, as Lemo's docs licence requires. Lemo-Opuscar itself is not included; its code is MIT and its docs are CC BY-NC 4.0 ([LICENSE](https://github.com/lemomo-ai/lemo-opuscar/blob/main/LICENSE)).
