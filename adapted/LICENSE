@@ -1,0 +1,13 @@
+Styles in this folder adapt styles from Lemo-Opuscar by Lemomo (LemoLab),
+https://github.com/lemomo-ai/lemo-opuscar, and are licensed under
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0),
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Credit line for each style: "<style> based on <Lemo style> from Lemo-Opuscar by
+Lemomo (LemoLab), CC BY-NC 4.0, changed by Korakot Chaovavanich". Each style's
+CHANGES.md says what was changed. Code inside a style folder (build.sh, .js,
+.py) stays MIT, like Lemo's own code; third-party material (fonts, music,
+images) keeps its own licence, listed in the style's CREDITS.
+
+Commercial use of the adapted docs needs a commercial licence from LemoLab
+(see Lemo-Opuscar's LICENSE).
