@@ -1,0 +1,13 @@
+diff --git a/core/render/video.mjs b/core/render/video.mjs
+index 38b19b3..11ff01b 100644
+--- a/core/render/video.mjs
++++ b/core/render/video.mjs
+@@ -47,7 +47,7 @@ const fail = msg => { console.error(msg); cleanup(); process.exit(1); };
+ 
+ const release = process.env.RENDER_SLOTS ? await (await import('./slot.mjs')).acquire() : () => {};   // with RENDER_SLOT_HELD=1 (an outer process already holds a slot), pass straight through
+ segDir = fs.mkdtempSync(path.join(outDir, `.${base}_segs-`)); fs.writeFileSync(path.join(segDir, 'pid'), String(process.pid));
+-const probe = await openDemo(dir, { w: W, h: H, q: Q }); const DUR = await probe.page.evaluate(() => window.DUR); await probe.browser.close();
++const probe = await openDemo(dir, { w: W, h: H, q: Q }); const DUR = Math.min(await probe.page.evaluate(() => window.DUR), +(process.env.LEMO_MAX_DUR || Infinity)); await probe.browser.close();
+ if (!(DUR > 0)) fail(`window.DUR must be a positive number of seconds (got ${DUR})`);
+ const TOTAL = Math.round(DUR * FPS), per = Math.ceil(TOTAL / WK), t0 = Date.now();
+ let abort = null;   // a worker found the WebGL context lost: every worker stops feeding and lets its ffmpeg finish (on Windows a killed

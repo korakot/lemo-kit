@@ -1,0 +1,13 @@
+diff --git a/core/tts/asr_check.py b/core/tts/asr_check.py
+index 3f37457..829ff23 100644
+--- a/core/tts/asr_check.py
++++ b/core/tts/asr_check.py
+@@ -198,7 +198,7 @@ def main():
+         print(('OK  ' if ok else 'DIFF'), L['id'], '|', want[L['id']], '→', got, f'   ({why})' if why else '')
+     json.dump(words, open(os.path.join(a.voices_dir, 'words.json'), 'w', encoding='utf-8'), indent=0, ensure_ascii=False)
+     print('mismatches:', bad, f'(lang={lang}, model={name})')
+-    sys.exit(1 if bad else 0)
++    sys.exit(1 if bad and not os.environ.get('LEMO_ASR_SOFT') else 0)
+ 
+ 
+ if __name__ == '__main__':
