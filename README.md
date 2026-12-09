@@ -18,6 +18,8 @@ sh lemo-kit/setup.sh ~/lemo-opuscar
 | `01-max-duration` | `LEMO_MAX_DUR=10` | `core/render/video.mjs` renders only the first N seconds of a demo |
 | `02-asr-warn-only` | `LEMO_ASR_SOFT=1` | the Whisper speech check reports misheard lines but does not stop the build |
 
+`mkdirs.sh` (run by `setup.sh` and the benchmark) creates folders some demos write into without creating them (`demo/out/`, a few `music/stems/`); without it ascii-crt, impasto, papercut-red and stained-glass fail on a fresh clone.
+
 Planned: one TTS for every demo (offline), cached fonts and downloads so builds work without the internet.
 
 ## Benchmark

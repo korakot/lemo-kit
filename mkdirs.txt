@@ -1,0 +1,5 @@
+# Folders some demos write into without creating them (a fresh clone lacks them; git clean -fdX removes them).
+# Found in the M2 benchmark, 9 Dec 2026. Paths are relative to the Lemo-Opuscar root. styles/*/demo/out is created for every demo.
+styles/ascii-crt/demo/music/stems
+styles/stained-glass/demo/music/stems
+styles/caption-news/demo/raw/report

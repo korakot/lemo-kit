@@ -16,4 +16,5 @@ for p in "$KIT"/patches/*.patch; do
   if git apply --reverse --check "$p" 2>/dev/null; then echo "already applied: $(basename "$p")"
   else git apply "$p" && echo "applied: $(basename "$p")"; fi
 done
+sh "$KIT/mkdirs.sh" "$DIR"
 echo "Lemo-Opuscar at $REV with lemo-kit patches: $DIR"

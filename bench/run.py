@@ -15,6 +15,7 @@ env = dict(os.environ, LEMO_MAX_DUR='10', WORKERS='2', LEMO_ASR_SOFT='1')
 for i, s in enumerate(slugs):
     log = f'{OUT}/{s}.log'
     if os.path.exists(log) and 'BENCH_EXIT' in open(log, errors='replace').read(): continue
+    subprocess.run(['sh', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'mkdirs.sh'), LIB])   # folders some demos forget to create
     t0 = time.time()
     with open(log, 'w') as f:
         # no arguments: in ~15 demos the first argument means a voice language, a content file or a cut range
